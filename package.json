@@ -1,0 +1,26 @@
+{
+	"name": "ilt-whisperwind-cove-hunter-union-website",
+	"version": "1.0.0",
+	"description": "",
+	"main": "server.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"art-template": "^4.13.2",
+		"axios": "^0.25.0",
+		"bcryptjs": "^2.4.3",
+		"cookies": "^0.8.0",
+		"cors": "^2.8.5",
+		"express": "^4.17.2",
+		"express-art-template": "^1.0.1",
+		"express-jwt": "^6.1.0",
+		"express-session": "^1.17.2",
+		"jsonwebtoken": "^8.5.1",
+		"mysql": "^2.18.1",
+		"socket.io": "^4.4.1"
+	}
+}

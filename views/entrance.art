@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <title>身份认证 | 最终幻想14怪物狩猎时钟</title>
+
+        <link rel="icon" href="https://oss.coinaqrs.com/image/icon/icon.ico" type="image/x-icon">
+        <link rel="shortcut icon" href="https://oss.coinaqrs.com/image/icon/icon.ico" type="image/x-icon">
+
+        <meta charset="UTF-8" />
+
+        <!-- <link rel="stylesheet" href="../css/entrance.css"> -->
+        <link rel="stylesheet" href="https://oss.coinaqrs.com/css/entrance.css">
+
+        <!-- <script src="../js/entrance.js"></script> -->
+        <script src="https://oss.coinaqrs.com/js/entrance.js"></script>
+
+    </head>
+
+    <body>
+
+        <section>
+            <div class="container" id="container">
+                <div class="user signinBx">
+                    <div class="imgBx"><img src="https://oss.coinaqrs.com/image/login.jpg"></div>
+                    <div class="formBx">
+                        <div class="form">
+                            <h2><img src="https://oss.coinaqrs.com/image/ffxivlogo.png" style="width: 80%;"></h2>
+                            <input type="text" name="username" id="logUsername" onblur="loginRemoveOnblur()" onfocus="loginUsernameRemoveOnfocus()" placeholder="账号" autocomplete="off" maxlength="16">
+                            <input type="password" name="password" id="logPassword" onblur="loginRemoveOnblur()"  onfocus="loginPasswordRemoveOnfocus()" placeholder="密码" maxlength="20">
+                            <p class="tips" id="logTips" style="margin: 5px 0 5px 3px; font-size: 14px; color: red;"></p>
+                            <p class="tips">登录成功后将自动保存登录状态7天，</p>
+                            <p class="tips">若在他人设备上登录，请谨记用后退出。</p>
+                            <input type="submit" value="登录" onclick="loginSubmitCheck()">
+                            <p class="signup">你是新来的伙伴吗？<span onclick="toggleForm(); clean();">点我注册</span>！</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="user signupBx">
+                    <div class="formBx">
+                        <div class="form">
+                            <h2>注册</h2>
+                            <input type="text" name="username" id="regUsername" onblur="registerUsernameInputCheck()" onfocus="registerUsernameInputCheck(); registerRemoveOnfocus();" placeholder="账号" autocomplete="off" maxlength="16">
+                            <p class="tips" id="regUsernameTips">4-16位，可包含英文字母与数字（以英文字母开头）</p>
+                            <input type="password" name="password" id="regPassword" onblur="registerPasswordInputCheck()" onfocus="registerPasswordInputCheck(); registerRemoveOnfocus();" placeholder="密码" maxlength="20">
+                            <p class="tips" id="regPasswordTips">6-20位，可包含英文字母、英文标点符号与数字</p>
+                            <input type="password" name="password_repeat" id="regPasswordRepeat" onblur="registerPasswordInputCheck()" onfocus="registerPasswordInputCheck(); registerRemoveOnfocus();" placeholder="确认密码" maxlength="20">
+                            <p class="tips" id="regPasswordRepeatTips">再次输入上方密码以确认无误</p>
+                            <input type="text" name="authentication" id="regAuthentication" onblur="registerAuthenticationOnblur()" onfocus="registerAuthenticationOnblur(); registerRemoveOnfocus();" placeholder="认证码" autocomplete="off">
+                            <p class="tips" id="regTips" style="margin: 5px 0 5px 3px; font-size: 14px; color: red;"></p>
+                            <input type="submit" value="注册" onclick="registerSubmitCheck()">
+                            <p class="signup">已经拥有账号了吗？<span onclick="toggleForm(); clean();">点我登录</span>！</p>
+                        </div>
+                    </div>
+                    <div class="imgBx"><img src="https://oss.coinaqrs.com/image/register.jpg"></div>
+                </div>
+            </div>
+        </section>
+
+    </body>
+
+</html>

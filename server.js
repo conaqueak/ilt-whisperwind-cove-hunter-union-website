@@ -26,3 +26,32 @@ app.set('view options', {
 });
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'art');
+
+// 定义中间件
+app.use(express.static('static')); // 静态资源目录
+app.use(cors()); // 解决跨域
+app.use(express.urlencoded({ extended: false })); // 开放urlencoded类型数据接收
+app.use(express.json()); // 开放JSON类型数据接收
+app.use((req, res, next) => {
+	res.response = (error, status = false) => {
+		res.send({ status, message: error instanceof Error ? error.message : error });
+	};
+	next();
+}); // 定义返回成功或失败状态的通用中间件
+
+app.get('/', (req, res) => {
+	const username = req.session.username;
+	if (username) {
+		return res.redirect('/timer');
+	}
+	res.render('entrance');
+})
+
+// 身份认证拦截，在此路由以上的路由无需认证。
+app.get('*', (req, res, next) => {
+	const username = req.session.username;
+	if (!username) {
+		return res.redirect('/');
+	}
+	next();
+});

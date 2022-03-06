@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <!-- 网页标题 -->
+        <title>时钟 | 最终幻想14怪物狩猎时钟</title>
+
+        <!-- 网页编码 -->
+        <meta charset="UTF-8" />
+
+        <!-- 网页图标引入 -->
+        <link rel="icon" href="https://oss.coinaqrs.com/image/icon/icon.ico" type="image/x-icon">
+        <link rel="shortcut icon" href="https://oss.coinaqrs.com/image/icon/icon.ico" type="image/x-icon">
+
+        <!-- 样式表引入 -->
+        <link rel="stylesheet" href="../css/clock.css">
+        <!-- <link rel="stylesheet" href="https://oss.coinaqrs.com/css/clock.css" type="text/css" /> -->
+
+    </head>
+
+    <body>
+        
+        <div class="root">
+
+            <!-- 头部开始 -->
+            <header>
+
+                <div class="bar">
+                    <div class="left">
+                        <div class="logo"><img src="https://oss.coinaqrs.com/image/logo.png"></div>
+                        <div class="info">
+                            <div>
+                                <div>VERSION 6.05</div>
+                                <div>晓月之终途</div>
+                            </div>
+                            <div>
+                                <div><span class="icomoon_server"></span>&nbsp;国服</div>
+                                <div><span class="icomoon_datacenter"></span>&nbsp;<%= datacenter %></div>
+                                <div><span class="icomoon_world"></span>&nbsp;<%= world %></div>
+                            </div>
+                        </div>
+                        <div class="line"></div>
+                        <nav>
+                            <ul>
+                                <li><a href="/timer">时钟</a></li>
+                                <li><a href="#" class="disabled">排点</a></li>
+                                <li><a href="#" class="disabled">下载</a></li>
+                                <li><a href="#" class="disabled">工具</a></li>
+                                <li><a href="#" class="disabled">收藏柜</a></li>
+                                <li><a href="#" class="disabled">触发指南</a></li>
+                                <li><a href="#" class="disabled">个人征信</a></li>
+                                <li><a href="http://ffxivhunt.cn/" target="_blank">狩猎车时刻表</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="right">
+                        <nav>
+                            <ul>
+                                <li>
+                                    <div class="user_icon"></div>
+                                    <div id="nickname"><%= nickname %></div>
+                                </li>
+                                <li><a href="/logout">退出</a></li>
+                            </ul>
+                        </nav>
+                        <div class="line"></div>
+                        <div class="info">
+                            <div class="left">
+                                <div class="container">
+                                    <div class="type">月</div><div class="content" id="erozeaMoonphase">？？期</div>
+                                </div>
+                                <div class="container">
+                                    <div class="type">日</div><div class="content" id="erozeaDate">??月??日</div>
+                                </div>
+                            </div>
+                            <div class="right">
+                                <div class="container">
+                                    <div class="type">艾</div><div class="content" id="erozeaTime">??:??</div>
+                                </div>
+                                <div class="container">
+                                    <div class="type">本</div><div class="content" id="localTime">??:??</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tag">
+                    <div class="maint maint_none" id="countdown_box">
+                        <div class="icon"></div>
+                        <div class="info">
+                            <div id="countdown_title"></div>
+                            <div id="countdown_text"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+            <!-- 头部结束 -->
+
+            <!-- 主体开始 -->
+            <main style="filter: grey();">
+
+                <!-- 置顶区开始 -->
+                <div class="top">
+                    <div class="note">
+                        <div class="title">
+                            <div class="line"></div>
+                            <div class="box">
+                                <div class="text">触发情报留言板</div>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <div class="container">
+                                <% for(let i = 0; i < 10; i++) { %>
+                                <div class="text" id="note_box_<%= i %>">
+                                    <span id="note_id_<%= i %>"></span>
+                                    <span id="note_delete_<%= i %>">X</span>
+                                    <span id="note_info_<%= i %>"></span>
+                                    <span class="selectable" id="note_text_<%= i %>"></span>
+                                </div>
+                                <% } %>
+                            </div>
+                            <div class="line"></div>
+                            <div class="input">
+                                <input type="text" id="note_input" maxlength="100">
+                                <div class="button" id="note_send">发布</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 置顶区结束 -->
+
+                <!-- 展示区开始 -->
+                <div class="display">
+                    <div class="all">
+                        <div class="title">
+                            <div class="line"></div>
+                            <div class="box">
+                                <div class="text">恶名精英情报</div>
+                            </div>
+                        </div>
+                        <div id="sort" class="filtrate">
+                            <div class="container">
+                                <div class="block">
+                                    <div class="subtitle">搜索</div>
+                                </div>
+                                <div class="block">
+                                    <div class="subtitle">等级筛选</div>
+                                    <div id="sort_selection_level" class="sort_selection">
+                                        <div id="sort_selection_level_all" class="sort_all" title="全部选中"></div>
+                                        <div id="sort_selection_level_none" class="sort_none" title="全部取消"></div>
+                                    </div>
+                                </div>
+                                <div class="block">
+                                    <div class="subtitle">类型筛选</div>
+                                    <div id="sort_selection_condition" class="sort_selection">
+                                        <div id="sort_selection_condition_all" class="sort_all" title="全部选中"></div>
+                                        <div id="sort_selection_condition_none" class="sort_none" title="全部取消"></div>
+                                    </div>
+                                </div>
+                                <div class="block">
+                                    <div class="subtitle">触发期筛选</div>
+                                    <div id="sort_selection_period" class="sort_selection">
+                                        <div id="sort_selection_period_all" class="sort_all" title="全部选中"></div>
+                                        <div id="sort_selection_period_none" class="sort_none" title="全部取消"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="container">
+                                <input type="text" id="search_elite" maxlength="50" placeholder="恶名精英名称或所属地区">
+                                <div id="sort_level">
+                                    <div id="sort_level_90">90级</div>
+                                    <div id="sort_level_80">80级</div>
+                                    <div id="sort_level_70">70级</div>
+                                    <div id="sort_level_60">60级</div>
+                                    <div id="sort_level_50">50级</div>
+                                </div>
+                                <div id="sort_condition">
+                                    <div id="sort_condition_regular">常驻类</div>
+                                    <div id="sort_condition_time">时间类</div>
+                                    <div id="sort_condition_moonphase">月相类</div>
+                                    <div id="sort_condition_weather">天气类</div>
+                                </div>
+                                <div id="sort_period">
+                                    <div id="sort_period_valid">已进</div>
+                                    <div id="sort_period_today">今日</div>
+                                    <div id="sort_period_tomorrow">明日</div>
+                                    <div id="sort_period_later">后日或更久</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elite_container">
+                            <div class="upper_border">
+                                <div>参考特征</div>
+                                <div>恶名精英信息</div>
+                                <div>进入触发期时间</div>
+                                <div>高触期进度</div>
+                                <div>进入高触期时间</div>
+                                <div>当前有效触发状态</div>
+                                <div>操作组</div>
+                            </div>
+                            <!-- 重复区域开始 -->
+                            <div id="main_content">
+                                <div class="elite no_result">正在等待页面完全加载完毕哦 |ू･ω･` )</div>
+                            </div>
+                            <!-- 重复区域结束 -->
+                            <div class="lower_border">
+                                <div>参考特征</div>
+                                <div>恶名精英信息</div>
+                                <div>进入触发期时间</div>
+                                <div>高触期进度</div>
+                                <div>进入高触期时间</div>
+                                <div>当前有效触发状态</div>
+                                <div>操作组</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 展示区结束 -->
+
+            </main>
+            <!-- 主体结束 -->
+
+            <!-- 会话区开始 -->
+            <div id="dialog" class="dialog">
+                <div class="container">
+                    <div class="window">
+                        <div id="dialog_map_bg" class="map"></div>
+                        <div id="dialog_detail_bg" class="detail"></div>
+                    </div>
+                    <div class="border"></div>
+                    <div class="content">
+                        <div id="dialog_map" class="map">
+                        </div>
+                        <div class="detail">
+                            <div class="information">
+                                <div id="dialog_zone" class="title">拉诺西亚高地</div>
+                                <div class="subtitle">
+                                    <div id="dialog_version" class="version">2.0 重生之境</div>
+                                    <div id="dialog_level" class="level">50级</div>
+                                    <div id="dialog_name" class="name">南迪</div>
+                                </div>
+                            </div>
+                            <div class="status">
+                                <div class="title">
+                                    <div id="dialog_status_icon" class="icon icon_inprogress"></div>
+                                    <div id="dialog_status" class="text">正在施工中</div>
+                                </div>
+                                <div id="dialog_tip" class="tip">（尚需收集 5 个位置的目击情报）</div>
+                            </div>
+                            <div class="progress">
+                                <div class="border"></div>
+                                <div id="dialog_progress_bar" class="bar"></div>
+                                <div class="text">
+                                    <div id="dialog_progress_fraction" class="fraction">11/16</div>
+                                    <div id="dialog_progress_percentage" class="percentage">68%</div>
+                                </div>
+                            </div>
+                            <div id="dialog_box" class="box"></div>
+                            <div class="button">
+                                <div id="dialog_left_button" class="unavailable">提交目击情报</div>
+                                <div id="dialog_right_button" class="unavailable">清空</div>
+                            </div>
+                            <div id="dialog_exit" class="exit"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 会话区结束 -->
+
+            <!-- 底部开始 -->
+            <footer>
+
+                <div>【金碟游乐场大庆典 6.1-6.30】─=≡Σ(((つ•̀ω•́)つ 小朋友们该去游乐场打电动啦！！！</div>
+                <div>FINAL FANTASY XIV &copy; 2010 - 2022 SQUARE ENIX CO., LTD. All Rights Reserved.</div>
+
+            </footer>
+            <!-- 底部结束 -->
+
+        </div>
+
+    </body>
+
+    <!-- JS脚本引入 -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- <script src="../js/clock.js"></script> -->
+    <script src="https://oss.coinaqrs.com/js/clock.js"></script>
+
+</html>

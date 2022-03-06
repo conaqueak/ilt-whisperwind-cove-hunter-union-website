@@ -5,6 +5,8 @@ const https = require('https');
 const express = require('express');
 const template = require('art-template'); // 模板引擎
 
+const database = require('./database/master'); // 数据库相关
+
 const app = express();
 
 const httpsOption = {
@@ -55,3 +57,32 @@ app.get('*', (req, res, next) => {
 	}
 	next();
 });
+
+app.get('/timer', (req, res) => {
+	const username = req.session.username;
+	const nickname = req.session.nickname;
+	const world = req.session.world;
+	const datacenter = req.session.datacenter;
+	let query = 'SELECT * FROM s_data WHERE world = ? ORDER BY death';
+	database.query(query, world, (error, result) => {
+		if (error) {
+			return res.response(error);
+		}
+		const data = result;
+		query = 'SELECT permission FROM user WHERE username = ?';
+		database.query(query, username, (error, result) => {
+			if (error) {
+				return res.response(error);
+			}
+			const permission = result[0].permission;
+			res.render('clock', {
+				data: data,
+				username: username,
+				nickname: nickname,
+				world: world,
+				datacenter: datacenter,
+				permission: permission
+			});
+		});
+	});
+})

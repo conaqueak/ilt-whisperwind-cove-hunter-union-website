@@ -41,6 +41,16 @@ app.use((req, res, next) => {
 	next();
 }); // 定义返回成功或失败状态的通用中间件
 
+// 违规行为计数器自动递减
+setInterval(() => {
+	let SQLQuery = 'DELETE FROM illegal WHERE time <= now()';
+	database.query(SQLQuery, (error, result) => {
+		if (error) {
+			return console.log(error);
+		}
+	})
+}, 500);
+
 app.get('/', (req, res) => {
 	const username = req.session.username;
 	if (username) {

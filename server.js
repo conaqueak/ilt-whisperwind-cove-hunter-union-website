@@ -7,6 +7,7 @@ const template = require('art-template'); // 模板引擎
 
 const database = require('./database/master'); // 数据库相关
 const authenticationRouter = require('./router/authentication'); // 身份认证相关
+const ingameRouter = require('./router/ingame'); // 游戏内联动相关
 
 const app = express();
 
@@ -53,6 +54,7 @@ setInterval(() => {
 }, 500);
 
 app.use(authenticationRouter);
+app.use('/ingame', ingameRouter);
 
 app.get('/', (req, res) => {
 	const username = req.session.username;

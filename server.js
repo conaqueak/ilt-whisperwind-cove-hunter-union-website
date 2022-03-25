@@ -23,6 +23,12 @@ const httpsServer = https.createServer(httpsOption, app).listen(443, () => {
 	console.log('NODEJS服务器已成功于443端口建立监听！');
 });
 
+// 导入 Socket.io 相关
+const { Server } = require("socket.io");
+const res = require('express/lib/response');
+const { query } = require('express');
+const io = new Server(httpsServer);
+
 // 模板引擎初始化配置
 app.engine('art', require('express-art-template'));
 app.set('view options', {

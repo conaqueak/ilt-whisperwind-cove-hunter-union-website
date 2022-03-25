@@ -3,6 +3,7 @@ const path = require('path'); // 路径拼接
 const http = require('http');
 const https = require('https');
 const express = require('express');
+const session = require('express-session'); // 会话
 const template = require('art-template'); // 模板引擎
 
 const database = require('./database/master'); // 数据库相关
@@ -48,6 +49,20 @@ app.use((req, res, next) => {
 	};
 	next();
 }); // 定义返回成功或失败状态的通用中间件
+
+const sessionMiddleware = session({
+	secret: 'CoinaqrsSecretKey',
+	resave: false,
+	saveUninitialized: true,
+	cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 }
+});
+
+io.use((socket, next) => {
+	sessionMiddleware(socket.request, socket.request.res, next);
+});
+
+// 以下是路由与身份认证相关。
+app.use(sessionMiddleware);
 
 // 违规行为计数器自动递减
 setInterval(() => {
